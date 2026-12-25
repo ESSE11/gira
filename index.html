@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b5a43" />
+    <meta name="robots" content="noindex" />
+    <link rel="apple-touch-icon" href="icona.png" />
+    <title>Gira</title>
+    <style>
+      html { height: 100%; background: #074734; }
+      /* Su schermi larghi resta una colonna da telefono; contain tiene dentro anche i fogli a tutto schermo */
+      body { height: 100dvh; max-width: 480px; margin: 0 auto; overflow: hidden; contain: layout; background: #0b5a43; }
+      #root { display: flex; height: 100%; }
+      * { scrollbar-width: thin; scrollbar-color: #8fa79b transparent; }
+    </style>
+  <link rel="icon" href="/gira/favicon.ico"/><link rel="preload" href="/gira/_expo/static/css/leaflet-df687fead8c4838a4e6b8bcb2f176a0e.css" as="style">
+<link rel="stylesheet" href="/gira/_expo/static/css/leaflet-df687fead8c4838a4e6b8bcb2f176a0e.css"></head>
+  <body>
+    <noscript>Per usare Gira serve JavaScript.</noscript>
+    <div id="root"></div>
+    <script>
+      // Le file di etichette scorrono di lato anche con la rotella del mouse
+      addEventListener('wheel', e => {
+        if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        for (let x = e.target; x instanceof Element; x = x.parentElement) if (getComputedStyle(x).overflowX === 'auto' && x.scrollWidth > x.clientWidth) return void (x.scrollLeft += e.deltaY);
+      }, { passive: true });
+    </script>
+  <script src="/gira/_expo/static/js/web/index-ce4917eb864033bb913a6223e09985f9.js" defer></script>
+</body>
+</html>
