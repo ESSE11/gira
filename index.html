@@ -12,20 +12,26 @@
       /* Su schermi larghi resta una colonna da telefono; contain tiene dentro anche i fogli a tutto schermo */
       body { height: 100dvh; max-width: 480px; margin: 0 auto; overflow: hidden; contain: layout; background: #0b5a43; }
       #root { display: flex; height: 100%; }
+      #attesa { margin: auto; padding: 24px; font: 500 17px system-ui, sans-serif; text-align: center; color: #cfe0d7; }
       * { scrollbar-width: thin; scrollbar-color: #8fa79b transparent; }
     </style>
   <link rel="icon" href="/gira/favicon.ico"/><link rel="preload" href="/gira/_expo/static/css/leaflet-df687fead8c4838a4e6b8bcb2f176a0e.css" as="style">
 <link rel="stylesheet" href="/gira/_expo/static/css/leaflet-df687fead8c4838a4e6b8bcb2f176a0e.css"></head>
   <body>
     <noscript>Per usare Gira serve JavaScript.</noscript>
-    <div id="root"></div>
+    <div id="root"><p id="attesa">Sto aprendo Gira…</p></div>
     <script>
+      // Se non parte lo dice, invece di lasciare lo schermo verde
+      addEventListener('error', e => {
+        const p = document.getElementById('attesa');
+        if (p && (e.message || e.target.tagName === 'SCRIPT')) p.textContent = 'Gira non si apre su questo telefono. Controlla la connessione, ricarica la pagina o aggiorna il browser. ' + (e.message || '');
+      }, true);
       // Le file di etichette scorrono di lato anche con la rotella del mouse
       addEventListener('wheel', e => {
         if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         for (let x = e.target; x instanceof Element; x = x.parentElement) if (getComputedStyle(x).overflowX === 'auto' && x.scrollWidth > x.clientWidth) return void (x.scrollLeft += e.deltaY);
       }, { passive: true });
     </script>
-  <script src="/gira/_expo/static/js/web/index-167a48adccc56954b541689fc9276ca9.js" defer></script>
+  <script src="/gira/_expo/static/js/web/index-0afeaac3ac6029f7d446684d8037ae56.js" defer></script>
 </body>
 </html>
